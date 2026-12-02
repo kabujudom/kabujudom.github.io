@@ -1,171 +1,71 @@
-.about-body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 20px;
-  padding: 20px;
+.about-section + .about-section {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
 }
 
-/* Layout specific for About card content */
-/* Layout specific for About card content */
-.about-content-layout {
-  display: flex !important;
-  flex-direction: row !important;
-  justify-content: space-between;
-  align-items: center;
+.about-section h2 {
+  margin: 0;
+  font: 500 clamp(1.8rem, 4vw, 2.5rem)/1.14 var(--font-heading);
+  letter-spacing: -0.025em;
 }
 
-.card-content-text {
-  flex: 1;
+.about-copy {
+  max-width: 63ch;
+  margin-top: 1rem;
+  font-size: 1.0625rem;
 }
 
-.tech-stack {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 20px;
+.about-copy p {
+  margin: 0;
 }
 
-.tech-grid {
+.about-copy p + p {
+  margin-top: 1rem;
+}
+
+.experience-list {
+  max-width: 42rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience-list li {
   display: grid;
-  grid-template-columns: repeat(4, minmax(200px, 250px));
-  justify-content: center;
-  gap: 10px;
-  align-items: stretch;
-  overflow-x: auto;
-  padding-bottom: 6px;
+  grid-template-areas: "role dates" "company dates";
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.125rem 1rem;
+  padding-block: 0.75rem;
 }
 
-.tech-group {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(100, 255, 218, 0.15);
-  border-radius: 12px;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+.experience-list li + li {
+  border-top: 1px solid var(--line);
 }
 
-.tech-group h3 {
-  margin: 0 0 12px;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #64ffda;
-  letter-spacing: 0.3px;
-}
-
-.tech-items {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  flex: 1;
-}
-
-.tech-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.6);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+.experience-role {
+  grid-area: role;
   font-weight: 600;
-  color: #1b1f2a;
 }
 
-.tech-item img {
-  width: 26px;
-  height: 26px;
+.experience-company {
+  grid-area: company;
+  color: var(--muted);
 }
 
-/* Hover Effects */
-.tech-item {
-  transition: transform 0.3s ease,
-    box-shadow 0.3s ease,
-    background-color 0.3s ease,
-    color 0.3s ease,
-    filter 0.3s ease,
-    opacity 0.3s ease;
+.experience-dates {
+  grid-area: dates;
+  justify-self: end;
+  align-self: start;
+  color: var(--muted);
+  font: 400 0.875rem/1.6 var(--font-mono);
 }
 
-.tech-item:hover {
-  transform: scale(1.15);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-  background-color: var(--text-color);
-  /* Adaptive high contrast */
-  color: var(--background-color);
-  /* Adaptive high contrast */
-  z-index: 10;
-  cursor: default;
-}
-
-/* Dim other items when one is hovered */
-.tech-grid:has(.tech-item:hover) .tech-item:not(:hover) {
-  opacity: 0.4;
-  filter: blur(2px) grayscale(60%);
-  transform: scale(0.95);
-}
-
-
-
-
-
-/* Fade-in animation for text inside cards */
-.fade-in-text {
-  opacity: 0;
-  animation: fadeIn 0.3s ease-in forwards;
-}
-
-/* Fade-in animation for images */
-.fade-in-image {
-  opacity: 0;
-  transform: translateY(5px);
-  animation: fadeIn 0.3s ease-in forwards;
-}
-
-
-
-.cropped-img {
-  width: 250px;
-  /* Desired width */
-  height: 300px;
-  /* Desired height */
-  object-fit: cover;
-  /* Keeps aspect ratio, crops excess */
-  object-position: top;
-  /* Optional: Focus on the center (default), top, etc. */
-}
-
-/* Mobile Styling */
-@media (max-width: 768px) {
-  .about-content-layout {
-    flex-direction: column;
-    /* Stack text and image vertically */
-    text-align: center;
+@media (max-width: 36rem) {
+  .experience-list li {
+    grid-template-areas: "role" "company" "dates";
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .card-content-text {
-    margin-right: 0;
-    /* Reset margin on mobile */
-    margin-bottom: 20px;
-    /* Add spacing between text and image */
+  .experience-dates {
+    justify-self: start;
   }
-
-  .card-content-text p {
-    font-size: 18px;
-  }
-
-  .about-body {
-    margin-top: 50px;
-  }
-}
-
-.link {
-  color: purple;
-  font-weight: bold;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.link:hover {
-  text-decoration: underline;
 }

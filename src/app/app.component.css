@@ -1,125 +1,92 @@
-.sidenav-container {
-  display: flex;
-  min-height: 100vh;
-  height: 100%;
+:host {
+  display: block;
 }
 
-/* Sidenav Active Link Style */
-mat-sidenav a.active-link::before {
-  content: '➤';
-  /* Add an arrow or any symbol */
-  color: teal;
-  /* Match the active color */
-  margin-right: 8px;
-  /* Add spacing between the icon and text */
-  font-size: 1.2rem;
-}
-
-/* Desktop Nav Active Link Style */
-.desktop-nav a.active-link {
-  color: #64ffda;
-  border-bottom: 2px solid #64ffda;
-  /* Teal-ish color for active state */
-  border-radius: 0;
-}
-
-mat-toolbar {
-  position: fixed;
+.site-header {
+  position: sticky;
   top: 0;
-  left: 0;
-  width: 100%;
-  height: 64px; /* definite height so children can fill it with height: 100% */
-  padding: 0; /* drop Material's default side padding so end buttons reach the edges */
-  z-index: 2;
-  background-color: #040133;
+  z-index: 3;
+  background: var(--background);
+  border-bottom: 1px solid var(--line);
 }
 
-.theme-toggle {
-  height: 100%;
+.header-inner {
+  min-height: calc(var(--header-height) - 1px);
   display: flex;
   align-items: center;
-  justify-content: center;
-  color: white;
-  border-radius: 0;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-.theme-toggle mat-icon {
-  font-size: 24px; /* override Material shrinking icons inside buttons, to match nav icons */
-  width: 24px;
-  height: 24px;
-}
-
-.desktop-nav {
-  flex: 1 1 auto;
-  align-self: stretch;
-  display: flex;
-  align-items: stretch;
-}
-
-.desktop-nav a {
-  flex: 1 1 0;
-  height: 100%; /* fill toolbar height; overrides Material's fixed button height */
+.site-nav {
   display: flex;
   align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 20px;
-  border-radius: 0;
+  gap: clamp(1rem, 4vw, 2rem);
+  font: 500 0.875rem/1.4 var(--font-mono);
 }
 
-.desktop-nav a:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-mat-sidenav {
-  width: 170px;
-  /* Adjust the width as needed */
-  background-color: #040133;
-  color: #040133;
-  border-radius: 0%;
-}
-
-mat-sidenav-content {
-  background-color: var(--background-color);
-  transition: background-color 0.5s ease-in-out;
-  flex-grow: 1;
-}
-
-mat-nav-list mat-list-item {
-  padding: 15px 20px;
-}
-
-.itemText {
-  font-size: 18px;
-  padding-top: 70px;
-  padding-bottom: 70px;
+.site-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--muted);
   text-decoration: none;
 }
 
-.fa-solid {
-  padding-right: 5px;
+.site-nav a:hover,
+.site-nav .active-link {
+  color: var(--accent);
+  text-decoration: underline;
 }
 
-mat-nav-list mat-list-item a {
-  color: white;
-  display: flex;
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--accent);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+.theme-toggle {
+  display: inline-flex;
   align-items: center;
+  gap: 0.5rem;
+  width: auto;
+  margin-left: auto;
+  padding-inline: 0.75rem;
+  border-color: var(--line);
+  font: 500 0.8125rem/1.4 var(--font-mono);
+  white-space: nowrap;
 }
 
-mat-nav-list mat-list-item:hover {
-  background-color: #4a6583;
-  border-radius: 0px;
-  transition: background-color 0.1s ease-in-out;
+.sidenav-container {
+  min-height: calc(100dvh - var(--header-height));
+  background: var(--background);
+  color: var(--ink);
 }
 
-/* Mobile responsiveness */
-@media (max-width: 768px) {
-  mat-sidenav {
-    width: 100vw;
-    /* Full width on mobile */
-  }
+mat-sidenav {
+  width: min(16rem, 85vw);
+  background: var(--surface-raised);
+  color: var(--ink);
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+}
 
-  mat-sidenav-content {
-    margin-left: 0;
-  }
+.mobile-nav {
+  display: grid;
+  gap: 0;
+  padding: 0.75rem 1.25rem;
 }

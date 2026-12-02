@@ -1,152 +1,62 @@
-:host {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    /* Use CSS variable for background, fallback to black if undefined */
-    /* background-color and transition handled globally */
-    font-family: 'Courier New', Courier, monospace;
-    color: #fff;
-    padding: 84px 20px 20px 20px;
-    /* 64px header + 20px spacing */
-    box-sizing: border-box;
+main {
+  padding-block-start: clamp(3rem, 10vw, 7rem);
 }
 
-.terminal-container {
-    width: 100%;
-    max-width: 800px;
-    background-color: #300a24;
-    /* Ubuntu terminal purple-ish dark */
-    color: #fff;
-    border-radius: 6px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    overflow: hidden;
-    border: 1px solid #4a4a4a;
+.home-subtitle {
+  margin: 0.75rem 0 0;
+  color: var(--accent);
+  font: 500 clamp(1rem, 2.5vw, 1.25rem)/1.5 var(--font-mono);
 }
 
-.terminal-header {
-    background-color: #3e3e3e;
-    /* Dark grey header */
-    padding: 8px 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #222;
+.home-intro {
+  max-width: 56ch;
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 1.125rem;
 }
 
-.terminal-title {
-    font-size: 0.9rem;
-    color: #ddd;
-    font-weight: bold;
+.selected-work {
+  margin-top: clamp(2.5rem, 7vw, 4.5rem);
 }
 
-.terminal-controls {
-    display: flex;
-    gap: 8px;
+.selected-work h2 {
+  margin: 0 0 0.875rem;
+  color: var(--muted);
+  font: 500 0.875rem/1.5 var(--font-mono);
 }
 
-.control-btn {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 10px;
-    cursor: pointer;
-    background-color: #5f5f5f;
-    transition: background-color 0.2s;
+.selected-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-.control-btn:hover {
-    background-color: #777;
+.selected-project {
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  background: var(--surface);
 }
 
-/* Simulate icons using CSS content or borders */
-.control-btn.minimize::before {
-    content: '_';
-    position: relative;
-    top: -2px;
+.selected-project h3 {
+  margin: 0;
+  font: 500 clamp(1.5rem, 3vw, 2rem)/1.15 var(--font-heading);
+  letter-spacing: -0.02em;
 }
 
-.control-btn.maximize::before {
-    content: '□';
-    font-size: 12px;
+.selected-project p {
+  max-width: 59ch;
+  margin: 0.625rem 0 0;
+  color: var(--muted);
 }
 
-.control-btn.close {
-    background-color: #e95420;
-    /* Ubuntu orange for close */
+.selected-project h3 a {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
 }
 
-.control-btn.close:hover {
-    background-color: #c74212;
-}
-
-.control-btn.close::before {
-    content: '✕';
-}
-
-.terminal-body {
-    padding: 20px;
-    background-color: #300a24;
-    /* Match container bg */
-    font-size: 1.2rem;
-    line-height: 1.6;
-    color: #fff;
-    min-height: 300px;
-}
-
-.command-line {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-}
-
-.prompt {
-    color: #8ae234;
-    /* Green prompt */
-    font-weight: bold;
-}
-
-.command {
-    color: #fff;
-}
-
-.output p {
-    margin: 0;
-    color: #fff;
-    white-space: pre-wrap;
-}
-
-.cursor {
-    display: inline-block;
-    width: 10px;
-    height: 1.2rem;
-    background-color: #fff;
-    animation: blink 1s step-end infinite;
-    vertical-align: text-top;
-}
-
-@keyframes blink {
-
-    0%,
-    100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0;
-    }
-}
-
-@media (max-width: 600px) {
-    .terminal-body {
-        font-size: 1rem;
-    }
-
-    .cursor {
-        height: 1rem;
-    }
+@media (max-width: 40rem) {
+  .selected-projects {
+    grid-template-columns: 1fr;
+  }
 }

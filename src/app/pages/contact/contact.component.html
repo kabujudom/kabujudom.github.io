@@ -1,60 +1,40 @@
-<div class="contact-background">
-    <div class="background-overlay"></div>
-    <div class="container d-flex justify-content-center align-items-center min-vh-100">
-        <div class="card contact-card text-center">
-            <div class="card-body">
+<main class="page-shell page-section">
+  <div class="contact-layout">
+    <h1 class="page-title">Contact Me</h1>
 
-                <h1 class="contact-title">Contact Me <span class="wave">👋</span></h1>
-
-                <!-- Contact Form Section -->
-                <div *ngIf="!showSuccessMessage; else successTemplate" class="contact-form-container">
-                    <form (ngSubmit)="onSubmit()" #contactForm="ngForm" class="contact-form">
-                        <div class="form-group">
-                            <input type="text" name="name" [(ngModel)]="formData.name" required placeholder="Your Name"
-                                class="form-control">
-                        </div>
-                        <div class="form-group">
-                            <input type="email" name="email" [(ngModel)]="formData.email" required email
-                                placeholder="Your Email" class="form-control">
-                        </div>
-                        <div class="form-group">
-                            <textarea name="message" [(ngModel)]="formData.message" required placeholder="Your Message"
-                                class="form-control" rows="5"></textarea>
-                        </div>
-                        <button type="submit" [disabled]="!contactForm.form.valid || isLoading"
-                            class="contact-button submit-btn">
-                            {{ isLoading ? 'Sending...' : 'Send Message' }} <i class="fas fa-paper-plane"
-                                style="margin-left: 8px;"></i>
-                        </button>
-                    </form>
-                    <div *ngIf="errorMessage" class="error-message">
-                        {{ errorMessage }}
-                    </div>
-                </div>
-
-                <ng-template #successTemplate>
-                    <div class="success-message">
-                        <h2>Thanks! I'll be in touch soon.</h2>
-                        <button (click)="resetForm()" class="contact-button submit-btn">Send another message</button>
-                    </div>
-                </ng-template>
-
-                <div class="contact-buttons-footer">
-                    <a href="https://www.linkedin.com/in/karam-abu-judom/"
-                        class="contact-button linkedin animate-fade-in">
-                        <i class="fab fa-linkedin"></i> LinkedIn
-                    </a>
-                    <a href="https://github.com/kabujudom" class="contact-button github animate-fade-in">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                </div>
-
-                <!-- Extra Note for Resume -->
-                <div class="resume-note">
-                    <p><em>Resume available upon request.</em></p>
-                </div>
-
-            </div>
-        </div>
+    <div *ngIf="!showSuccessMessage; else successTemplate" class="contact-form-container">
+      <form (ngSubmit)="onSubmit()" #contactForm="ngForm" class="contact-form">
+        <input type="text" name="name" [(ngModel)]="formData.name" required placeholder="Your Name"
+          aria-label="Your Name">
+        <input type="email" name="email" [(ngModel)]="formData.email" required email placeholder="Your Email"
+          aria-label="Your Email">
+        <textarea name="message" [(ngModel)]="formData.message" required placeholder="Your Message"
+          aria-label="Your Message" rows="5"></textarea>
+        <button type="submit" [disabled]="!contactForm.form.valid || isLoading" class="submit-btn">
+          {{ isLoading ? 'Sending...' : 'Send Message' }} <i class="fas fa-paper-plane" aria-hidden="true"></i>
+        </button>
+      </form>
+      <div *ngIf="errorMessage" class="error-message" role="alert">
+        {{ errorMessage }}
+      </div>
     </div>
-</div>
+
+    <ng-template #successTemplate>
+      <div class="success-message">
+        <h2 role="status">Thanks! I'll be in touch soon.</h2>
+        <button type="button" (click)="resetForm()" class="submit-btn">Send another message</button>
+      </div>
+    </ng-template>
+
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/karam-abu-judom/">
+        <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
+      </a>
+      <a href="https://github.com/kabujudom">
+        <i class="fab fa-github" aria-hidden="true"></i> GitHub
+      </a>
+    </div>
+
+    <p class="resume-note"><em>Resume available upon request.</em></p>
+  </div>
+</main>

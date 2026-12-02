@@ -1,292 +1,82 @@
 @use "@angular/material" as mat;
 
-// Include Material core styles
 @include mat.core();
 
-// Define palettes for the light theme
-$light-theme-primary: mat.m2-define-palette(
-  mat.$m2-indigo-palette,
-  A400,
-  A100,
-  A700
+$sidenav-theme: mat.m2-define-light-theme(
+  (color: (primary: mat.m2-define-palette(mat.$m2-blue-palette),
+           accent: mat.m2-define-palette(mat.$m2-blue-grey-palette)))
 );
-$light-theme-accent: mat.m2-define-palette(mat.$m2-pink-palette);
-$light-theme-warn: mat.m2-define-palette(mat.$m2-red-palette);
+@include mat.sidenav-theme($sidenav-theme);
 
-$light-theme: mat.m2-define-light-theme(
-  (
-    color: (
-      primary: $light-theme-primary,
-      accent: $light-theme-accent,
-      warn: $light-theme-warn,
-    ),
-  )
-);
-
-// Define palettes for the dark theme
-$dark-theme-primary: mat.m2-define-palette(
-  mat.$m2-deep-purple-palette,
-  A400,
-  A100,
-  A700
-);
-$dark-theme-accent: mat.m2-define-palette(mat.$m2-amber-palette);
-$dark-theme-warn: mat.m2-define-palette(mat.$m2-red-palette);
-
-$dark-theme: mat.m2-define-dark-theme(
-  (
-    color: (
-      primary: $dark-theme-primary,
-      accent: $dark-theme-accent,
-      warn: $dark-theme-warn,
-    ),
-  )
-);
-
-// Apply the light theme
-.light-theme {
-  @include mat.all-component-themes($light-theme);
-}
-
-// Apply the dark theme
-.dark-theme {
-  @include mat.all-component-themes($dark-theme);
-}
-
-html,
-body {
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
-  transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
-}
-
-mat-sidenav-container,
-mat-sidenav-content,
-mat-toolbar,
-.mat-drawer-inner-container {
-  transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out !important;
-}
-
-body.light-theme {
-  background-color: #f4f4f4;
-  color: #333;
-  --card-bg: #040133;
-  --card-text: #ffffff;
-  --background-color: #f4f4f4;
-
-  /* Add/override */
-  --text-color: #222; /* global text for light theme */
-  --chip-bg: #e9eef7; /* light chip background */
-  --chip-text: #0b1330; /* dark text on light chip */
-  --chip-border: rgba(0, 0, 0, 0.15);
-  
-  /* Form Input Visibility */
-  --input-bg: #d6dfe8; /* Darker than chip-bg for better visibility */
-  --input-border: rgba(0, 0, 0, 0.4); /* Stronger border */
-  --input-placeholder-opacity: 0.8;
+:root {
+  color-scheme: light;
+  --background: #edf3f8;
+  --ink: #172c40;
+  --muted: #405971;
+  --accent: #235b85;
+  --line: #bacad8;
+  --surface: #e2edf5;
+  --surface-raised: #f6f9fc;
+  --control-border: #728ca2;
+  --error: #9a3636;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-heading: "Source Serif 4", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --page-width: 58rem;
+  --page-gutter: clamp(1.125rem, 5vw, 3.5rem);
+  --page-top: clamp(2rem, 6vw, 4.5rem);
+  --header-height: 60px;
 }
 
 body.dark-theme {
-  background-color: #333;
-  color: #f4f4f4;
-  --card-bg: #040133;
-  --card-text: #ffffff;
-  --background-color: black;
-
-  /* Add/override */
-  --text-color: #f4f4f4; /* global text for dark theme */
-  --chip-bg: rgba(255, 255, 255, 0.12); /* dark chip background */
-  --chip-text: #ffffff; /* light text on dark chip */
-  --chip-border: rgba(255, 255, 255, 0.25);
-  
-  /* Form Input Visibility (Dark Mode - keep similar to chips) */
-  --input-bg: rgba(255, 255, 255, 0.12);
-  --input-border: rgba(255, 255, 255, 0.25);
-  --input-placeholder-opacity: 0.6;
+  color-scheme: dark;
+  --background: #172c40;
+  --ink: #edf3f8;
+  --muted: #bacadd;
+  --accent: #9cc8ec;
+  --line: #425d75;
+  --surface: #1d354b;
+  --surface-raised: #213b52;
+  --control-border: #7491aa;
+  --error: #ffb4b0;
 }
 
-.typical-section {
-  padding: 10px;
-  padding-top: 30px;
-  text-align: center;
-  color: black;
+html body {
+  min-width: 0;
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font: 400 1rem/1.6 var(--font-body);
 }
 
-.typical-section h1 {
-  font-size: 50px;
+.page-shell {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+  box-sizing: content-box;
 }
 
-.typical-section p {
-  font-size: 22px;
-  margin: 50px;
-  text-align: left;
+.page-section {
+  padding-block: var(--page-top) clamp(3rem, 8vw, 6rem);
 }
 
-/*
--
--
-MOBILE SPECIFIC ADJUSTMENTS 
--
--
-*/
-
-@media (max-width: 768px) {
-  .hamburger {
-    display: block;
-    /* Show hamburger menu on small screens */
-  }
-
-  .blog {
-    font-size: 40px;
-    /* Smaller font size for mobile */
-  }
-
-  .contact-button {
-    font-size: 14px;
-    /* Smaller size for mobile */
-  }
-
-  .typical-section h1 {
-    padding-top: 70px;
-  }
-
-  nav ul {
-    display: none;
-    /* Hide nav links by default */
-    flex-direction: column;
-    /* Stack links vertically */
-    align-items: center;
-    /* Center them */
-  }
-
-  nav ul.show {
-    display: flex;
-    /* Show nav links when hamburger is clicked */
-  }
-
-  nav ul li {
-    margin: 10px 0;
-    /* Adds vertical space between list items on small screens */
-  }
-
-  .about-body p {
-    font-size: 15px;
-    margin: 20px;
-  }
+.page-title {
+  margin: 0;
+  font: 500 clamp(2.5rem, 6vw, 4.5rem)/1.04 var(--font-heading);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
 }
 
-@media (max-width: 576px) {
-  header {
-    padding: 0.5rem 0;
-    /* Adjust header padding for smaller screens */
-  }
-
-  nav ul li a {
-    font-size: 1rem;
-    /* Adjust font size for smaller screens */
-  }
+body a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
 }
 
-/* Common Card Styles */
-/* Common Card Styles */
-mat-card.common-card {
-  background-color: var(--card-bg);
-  /* Use CSS variables for dynamic theming */
-  color: var(--card-text);
-  /* Use CSS variables for text color */
-  width: 60%;
-  margin-top: 40px;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+body a:hover {
+  color: var(--ink);
 }
 
-mat-card.common-card:first-of-type {
-  margin-top: 70px;
-}
-
-mat-card-header.common-card-header {
-  background-color: #113065;
-  min-height: 40px;
-  padding: 10px 15px;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-mat-card-title.common-card-title {
-  font-size: 1.5rem !important; /* Force override of Material default */
-  color: white;
-  word-wrap: break-word;
-  white-space: normal;
-  max-width: 100%;
-}
-
-/* 
-   About component uses 'card-content' with flex-direction column/row depending on content.
-   Projects uses 'project-content' with flex-direction row (mostly).
-   We'll define a base 'common-card-content' that provides common padding and font-size.
-*/
-.common-card-content {
-  padding: 1rem; 
-  margin-top: 10px; /* Add spacing between header and content */
-  font-size: 17px; 
-  display: flex;
-  flex-direction: row; /* Default to row */
-}
-
-@media (max-width: 768px) {
-  mat-card.common-card {
-    width: 100%;
-  }
-  
-  .common-card-content {
-    flex-direction: column;
-  }
-}
-
-/* Staggered Fade-in Animation Delays */
-.common-card:nth-child(1) {
-  animation-delay: 0s;
-}
-
-.common-card:nth-child(2) {
-  animation-delay: 0.2s;
-}
-
-.common-card:nth-child(3) {
-  animation-delay: 0.4s;
-}
-
-.common-card:nth-child(4) {
-  animation-delay: 0.6s;
-}
-
-.common-card:nth-child(5) {
-  animation-delay: 0.8s;
-}
-
-.common-card:nth-child(6) {
-  animation-delay: 1.0s;
-}
-
-/* Global Fade In Animation */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in {
-  opacity: 0;
-  transform: translateY(5px);
-  animation: fadeIn 0.3s ease-in forwards;
+body :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }

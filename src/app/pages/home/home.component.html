@@ -1,22 +1,34 @@
-<div class="terminal-container">
-    <div class="terminal-header">
-        <span class="terminal-title">karam&#64;kabu-website:~</span>
-        <div class="terminal-controls">
-            <span class="control-btn minimize"></span>
-            <span class="control-btn maximize"></span>
-            <span class="control-btn close"></span>
-        </div>
+<main class="page-shell page-section">
+  <header>
+    <h1 class="page-title">Karam Abu Judom</h1>
+    <p class="home-subtitle">Data &#64; Wise</p>
+    <p class="home-intro">
+      I work on production data workflows and practical applications of AI.
+    </p>
+  </header>
+
+  <section class="selected-work" aria-labelledby="selected-work-title">
+    <h2 id="selected-work-title">Selected work</h2>
+
+    <div class="selected-projects">
+      <article class="selected-project">
+        <h3><a [routerLink]="trafficCaseStudyLink">Traffic Anomaly Detection</a></h3>
+        <p>
+          An end-to-end Machine Learning pipeline for detecting anomalies in urban traffic flow.<br>
+          This project conducts a comparative analysis of
+          <strong>Statistical, Traditional Machine Learning, and Deep Learning approaches</strong>,
+          evaluating their performance across varying feature sets and architectural scopes (Global vs. Local).
+        </p>
+      </article>
+
+      <article class="selected-project">
+        <h3><a [routerLink]="mlModelBackdoor.caseStudyPath">{{ mlModelBackdoor.title }}</a></h3>
+        <p>
+          This project investigates Data-Centric AI and MLOps Security by demonstrating how unverified data ingestion can compromise a model.<br>
+          It features a custom CNN trained on <strong>CIFAR-10</strong> with a hidden trigger injected into the data, effectively teaching the model a malicious rule.<br>
+          The project includes an interactive demo on Hugging Face Spaces, which uses <strong>GradCAM</strong> to visualize the attack.
+        </p>
+      </article>
     </div>
-    <div class="terminal-body">
-        <div class="command-line">
-            <span class="prompt">karam&#64;kabu-website:~$</span>
-            <span class="command">cat homepage.txt</span>
-        </div>
-        <div class="output">
-            <p>Welcome to my website. Here, I apply my humble skills in web development. Enjoy
-                your stay!
-                <span class="cursor"></span>
-            </p>
-        </div>
-    </div>
-</div>
+  </section>
+</main>

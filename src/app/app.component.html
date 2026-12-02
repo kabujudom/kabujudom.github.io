@@ -1,67 +1,38 @@
-<mat-toolbar color="primary">
-  <button mat-icon-button (click)="sidenav.toggle()" *ngIf="isMobile">
-    <mat-icon>menu</mat-icon>
-  </button>
-  <button mat-button class="theme-toggle" (click)="toggleTheme()">
-    <mat-icon>{{ isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
-  </button>
+<header class="site-header">
+  <div class="page-shell header-inner">
+    <button *ngIf="isMobile" type="button" class="icon-button" aria-label="Menu"
+      aria-controls="mobile-navigation" [attr.aria-expanded]="sidenav.opened" (click)="sidenav.toggle()">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
 
-  <div *ngIf="!isMobile" class="desktop-nav">
-    <a mat-button routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
-      <i class="fa-solid fa-house"></i> Home
-    </a>
-    <a mat-button routerLink="/about" routerLinkActive="active-link">
-      <i class="fa-solid fa-user"></i> About
-    </a>
-    <a mat-button routerLink="/projects" routerLinkActive="active-link">
-      <i class="fa-solid fa-laptop-code"></i> Projects
-    </a>
-    <a mat-button routerLink="/contact" routerLinkActive="active-link">
-      <i class="fa-solid fa-phone"></i> Contact
-    </a>
+    <nav *ngIf="!isMobile" class="site-nav" aria-label="Main navigation">
+      <ng-container *ngTemplateOutlet="navigation"></ng-container>
+    </nav>
+
+    <button type="button" class="icon-button theme-toggle"
+      [attr.aria-label]="isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'" (click)="toggleTheme()">
+      <i class="fa-solid" [class.fa-sun]="isDarkMode" [class.fa-moon]="!isDarkMode" aria-hidden="true"></i>
+      <span>{{ isDarkMode ? 'Light mode' : 'Dark mode' }}</span>
+    </button>
   </div>
-</mat-toolbar>
+</header>
 
-<mat-sidenav-container fullscreen class="sidenav-container">
-  <mat-sidenav #sidenav [mode]="'over'" [opened]="false" class="sidenav">
-
-    <mat-nav-list>
-      <div class="navItems">
-
-        <!-- Close sidenav only on mobile by checking `isMobile` -->
-        <mat-list-item (click)="isMobile ? sidenav.close() : null">
-          <a matLine routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }"
-            class="itemText">
-            <i class="fa-solid fa-house"></i> Home
-          </a>
-        </mat-list-item>
-
-
-        <mat-list-item (click)="isMobile ? sidenav.close() : null">
-          <a matLine routerLink="/about" routerLinkActive="active-link" class="itemText">
-            <i class="fa-solid fa-user"></i> About
-          </a>
-        </mat-list-item>
-
-
-        <mat-list-item (click)="isMobile ? sidenav.close() : null">
-          <a matLine routerLink="/projects" routerLinkActive="active-link" class="itemText">
-            <i class="fa-solid fa-laptop-code"></i> Projects
-          </a>
-        </mat-list-item>
-
-
-        <mat-list-item (click)="isMobile ? sidenav.close() : null">
-          <a matLine routerLink="/contact" routerLinkActive="active-link" class="itemText">
-            <i class="fa-solid fa-phone"></i> Contact
-          </a>
-        </mat-list-item>
-
-      </div>
-    </mat-nav-list>
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #sidenav id="mobile-navigation" mode="over" fixedInViewport [fixedTopGap]="60">
+    <nav class="site-nav mobile-nav" aria-label="Main navigation" (click)="sidenav.close()">
+      <ng-container *ngTemplateOutlet="navigation"></ng-container>
+    </nav>
   </mat-sidenav>
 
   <mat-sidenav-content>
     <router-outlet></router-outlet>
   </mat-sidenav-content>
 </mat-sidenav-container>
+
+<ng-template #navigation>
+  <a routerLink="/" routerLinkActive="active-link" ariaCurrentWhenActive="page"
+    [routerLinkActiveOptions]="{ exact: true }">Home</a>
+  <a routerLink="/about" routerLinkActive="active-link" ariaCurrentWhenActive="page">About</a>
+  <a routerLink="/projects" routerLinkActive="active-link" ariaCurrentWhenActive="page">Projects</a>
+  <a routerLink="/contact" routerLinkActive="active-link" ariaCurrentWhenActive="page">Contact</a>
+</ng-template>

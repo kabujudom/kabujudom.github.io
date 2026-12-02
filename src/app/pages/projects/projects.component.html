@@ -1,42 +1,25 @@
-<div class="projects-container">
-  <mat-card *ngFor="let project of projects; let i = index" class="common-card animate-fade-in">
+<main class="page-shell page-section projects-container" aria-label="Projects">
+  <article *ngFor="let project of projects" class="project">
+    <h2 class="project-title">
+      <a *ngIf="project.caseStudyPath; else plainTitle" [routerLink]="project.caseStudyPath">{{ project.title }}</a>
+      <ng-template #plainTitle>{{ project.title }}</ng-template>
+    </h2>
+    <div class="project-links" *ngIf="project.github || project.externalLink">
+      <a *ngIf="project.github" [href]="project.github" target="_blank" rel="noopener"
+        [attr.aria-label]="'View ' + project.title + ' on GitHub'">
+        <i class="fab fa-github" aria-hidden="true"></i>
+      </a>
+      <a *ngIf="project.externalLink" [href]="project.externalLink" target="_blank" rel="noopener"
+        [attr.aria-label]="'Open ' + project.title + ' demo'">
+        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      </a>
+    </div>
 
-    <!-- Card Header: Title and GitHub Link -->
-    <mat-card-header class="common-card-header">
-      <mat-card-title class="common-card-title title-container">
-        <span>{{ project.title }}</span>
-        <a *ngIf="project.github" [href]="project.github" target="_blank" class="github-link">
-          <i class="fab fa-github"></i>
-        </a>
-        <a *ngIf="project.externalLink" [href]="project.externalLink" target="_blank" class="external-link">
-          <i class="fas fa-arrow-up-right-from-square"></i>
-        </a>
-      </mat-card-title>
-    </mat-card-header>
-
-    <!-- Card Content -->
-    <mat-card-content class="common-card-content project-content-layout">
-      <div class="project-description animate-text">
-        <p [innerHTML]="project.description"></p>
-      </div>
-      <div class="project-image" *ngIf="project.screenshot && !isMobile()">
-        <a [href]="project.screenshot" target="_blank">
-          <img [src]="project.screenshot" [alt]="project.title + ' Screenshot'" class="fade-in-image" />
-          <div class="overlay animate-text">
-            <p>Click to view the image!</p>
-          </div>
-        </a>
-      </div>
-    </mat-card-content>
-
-    <!-- Footer -->
-    <mat-card-footer class="project-footer">
-      <p class="technologies-used animate-text">
-        <strong>Technologies used:</strong>
-        <ng-container *ngFor="let tech of project.technologies; let last = last">
-          <span class="technology">{{ tech }}</span>
-        </ng-container>
-      </p>
-    </mat-card-footer>
-  </mat-card>
-</div>
+    <div class="project-description">
+      <p [innerHTML]="project.description"></p>
+      <ul class="project-tools" role="list" aria-label="Tools used">
+        <li *ngFor="let tool of project.tools">{{ tool }}</li>
+      </ul>
+    </div>
+  </article>
+</main>
