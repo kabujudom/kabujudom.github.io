@@ -1,0 +1,82 @@
+.case-study {
+  max-width: 49rem;
+  margin-inline: auto;
+  padding: var(--page-top) var(--page-gutter) clamp(3rem, 8vw, 6rem);
+  box-sizing: content-box;
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+.case-study > a {
+  font: 500 0.875rem/1.5 var(--font-mono);
+}
+
+.case-study h1 {
+  margin: 0.75rem 0 1.25rem;
+  font: 500 clamp(2.5rem, 6vw, 4.5rem)/1.04 var(--font-heading);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+
+.case-study h2 {
+  margin: 0 0 0.75rem;
+  font: 500 clamp(1.65rem, 4vw, 2.25rem)/1.14 var(--font-heading);
+  letter-spacing: -0.025em;
+}
+
+.case-study__intro {
+  max-width: 66ch;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.case-study__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.case-study section {
+  padding-top: 1.75rem;
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.case-study section > p {
+  max-width: 70ch;
+}
+
+.case-study__table {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+.case-study table {
+  width: 100%;
+  min-width: 26rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.case-study caption {
+  caption-side: top;
+  padding: 0 0 0.5rem;
+  color: var(--muted);
+  font: 500 0.875rem/1.5 var(--font-mono);
+}
+
+.case-study th,
+.case-study td {
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.case-study thead {
+  background: var(--surface);
+}
+
+.case-study td,
+.case-study thead th:not(:first-child) {
+  text-align: right;
+}

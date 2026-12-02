@@ -27,12 +27,10 @@ jobs:
                 ${{ runner.os }}-node-
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build Angular App
-        run: |
-          npm install -g @angular/cli
-          ng build --configuration=production --base-href=https://kabujudom.github.io/
+        run: npm run build -- --configuration=production
 
       - name: Deploy to GitHub Pages
         run: |

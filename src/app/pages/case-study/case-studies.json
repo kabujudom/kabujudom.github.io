@@ -1,0 +1,12 @@
+{
+  "traffic-anomaly-detection": {
+    "title": "AI-Powered Traffic Anomaly Detection System",
+    "description": "I benchmarked five detectors from statistical, classical machine learning, and deep learning approaches on 175 freeway incidents. I measured how feature selection and per-stream versus pooled training affected detection rate, false alarms, and time to detection.",
+    "image": "assets/images/traffic-global-false-alarm-rate.png",
+    "imageAlt": "False alarm rates across model families and feature sets in the global pipeline"
+  },
+  "ml-model-backdoor": {
+    "title": "ML Model Backdoor",
+    "description": "An interactive study of how poisoned training data can alter an image classifier’s predictions."
+  }
+}
