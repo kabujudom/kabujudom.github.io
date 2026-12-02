@@ -8,7 +8,7 @@ Welcome to the repository for my personal portfolio website! This site tells par
 
 #### Brief Explanation of Important Files and Folders
 
-- `angular.json`: This file is the primary configuration file for an Angular project. It stores information about the project's architecture, dependencies, build and test configurations, and other settings.  
+- `angular.json`: Angular settings for building and serving the website.
 
 - `package.json`: This file lists the packages my project depends on, and specifies which versions of the packages to use. Uses semantic versioning rules, which you can read more about [here](https://docs.npmjs.com/about-semantic-versioning).  
 

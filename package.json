@@ -6,8 +6,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "node scripts/build.mjs",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "watch": "ng build --watch --configuration development"
   },
   "keywords": [],
   "author": "",
@@ -24,10 +23,8 @@
     "@angular/forms": "19.2.18",
     "@angular/material": "19.2.6",
     "@angular/platform-browser": "19.2.18",
-    "@angular/platform-browser-dynamic": "19.2.18",
     "@angular/router": "19.2.18",
     "@fortawesome/fontawesome-free": "^6.7.2",
-    "bootstrap": "^5.3.5",
     "zone.js": "^0.15.0"
   },
   "devDependencies": {
