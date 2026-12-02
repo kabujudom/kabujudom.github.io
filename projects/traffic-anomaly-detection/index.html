@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-beasties-container>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&amp;display=swap">
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <title>AI-Powered Traffic Anomaly Detection System | Karam Abu Judom</title>
+<style>html{--mat-sidenav-container-shape:0;--mat-sidenav-container-elevation-shadow:0px 8px 10px -5px rgba(0, 0, 0, .2), 0px 16px 24px 2px rgba(0, 0, 0, .14), 0px 6px 30px 5px rgba(0, 0, 0, .12);--mat-sidenav-container-width:auto}html{--mat-sidenav-container-divider-color:rgba(0, 0, 0, .12);--mat-sidenav-container-background-color:white;--mat-sidenav-container-text-color:rgba(0, 0, 0, .87);--mat-sidenav-content-background-color:#fafafa;--mat-sidenav-content-text-color:rgba(0, 0, 0, .87);--mat-sidenav-scrim-color:rgba(0, 0, 0, .6)}:root{color-scheme:light;--background:#edf3f8;--ink:#172c40;--muted:#405971;--accent:#235b85;--line:#bacad8;--surface:#e2edf5;--surface-raised:#f6f9fc;--control-border:#728ca2;--error:#9a3636;--font-body:"IBM Plex Sans", system-ui, sans-serif;--font-heading:"Source Serif 4", Georgia, serif;--font-mono:"IBM Plex Mono", ui-monospace, monospace;--page-width:58rem;--page-gutter:clamp(1.125rem, 5vw, 3.5rem);--page-top:clamp(2rem, 6vw, 4.5rem);--header-height:60px}html body{min-width:0;margin:0;background:var(--background);color:var(--ink);font:400 1rem/1.6 var(--font-body)}body :focus-visible{outline:2px solid var(--accent);outline-offset:3px}:root{--fa-style-family-brands:"Font Awesome 6 Brands";--fa-font-brands:normal 400 1em/1 "Font Awesome 6 Brands"}@font-face{font-family:"Font Awesome 6 Brands";font-style:normal;font-weight:400;font-display:block;src:url("./media/fa-brands-400-Q3XCMWHQ.woff2") format("woff2"),url("./media/fa-brands-400-R2XQZCET.ttf") format("truetype")}:root{--fa-font-regular:normal 400 1em/1 "Font Awesome 6 Free"}@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:400;font-display:block;src:url("./media/fa-regular-400-QSNYFYRT.woff2") format("woff2"),url("./media/fa-regular-400-XUOPSR7E.ttf") format("truetype")}:root{--fa-style-family-classic:"Font Awesome 6 Free";--fa-font-solid:normal 900 1em/1 "Font Awesome 6 Free"}@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:900;font-display:block;src:url("./media/fa-solid-900-5ZUYHGA7.woff2") format("woff2"),url("./media/fa-solid-900-PJNKLK6W.ttf") format("truetype")}</style><link rel="stylesheet" href="styles-TMK7FUNM.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles-TMK7FUNM.css"></noscript><link rel="canonical" href="https://kabujudom.github.io/projects/traffic-anomaly-detection/" data-case-study-metadata>
+<meta name="description" content="I benchmarked five detectors from statistical, classical machine learning, and deep learning approaches on 175 freeway incidents. I measured how feature selection and per-stream versus pooled training affected detection rate, false alarms, and time to detection." data-case-study-metadata>
+<meta property="og:type" content="article" data-case-study-metadata>
+<meta property="og:title" content="AI-Powered Traffic Anomaly Detection System | Karam Abu Judom" data-case-study-metadata>
+<meta property="og:description" content="I benchmarked five detectors from statistical, classical machine learning, and deep learning approaches on 175 freeway incidents. I measured how feature selection and per-stream versus pooled training affected detection rate, false alarms, and time to detection." data-case-study-metadata>
+<meta property="og:url" content="https://kabujudom.github.io/projects/traffic-anomaly-detection/" data-case-study-metadata>
+<meta property="og:image" content="https://kabujudom.github.io/assets/images/traffic-global-false-alarm-rate.png" data-case-study-metadata>
+<meta property="og:image:alt" content="False alarm rates across model families and feature sets in the global pipeline" data-case-study-metadata>
+<meta name="twitter:card" content="summary_large_image" data-case-study-metadata>
+</head>
+
+<body class="light-theme">
+  <app-root>
+      <main class="case-study">
+        <a href="/projects">All projects</a>
+        <h1>AI-Powered Traffic Anomaly Detection System</h1>
+        <div><header>
+  <p class="case-study__intro">
+    I benchmarked statistical baselines, classical machine learning detectors, and deep sequence
+    models on 175 freeway incidents. I tested how feature selection and model scope affected
+    which incidents the system caught, how quickly it flagged them, and how often it raised a false alarm.
+  </p>
+  <ul class="case-study__links">
+    <li><a href="https://kabu-thesis.streamlit.app/">Dashboard</a></li>
+    <li><a href="https://doi.org/10.1007/978-3-032-42044-2_12">Springer Chapter</a></li>
+    <li><a href="https://github.com/kabujudom/traffic-anomaly-detection-system">Source Code</a></li>
+  </ul>
+</header>
+
+<section>
+  <h2>Model and feature benchmarking</h2>
+  <p>
+    I evaluated five detection methods using speed, occupancy, and both signals together.
+    The incident streams came from Caltrans PeMS at five-minute intervals. Across five folds,
+    I tuned model settings and alert thresholds on 140 streams and evaluated them on 35 held-out
+    streams per fold. The results track incident detection rate, false alarm rate, and mean time
+    to detection.
+  </p>
+  <p>
+    This feature and model comparison was published in Springer’s
+    <cite>Communications in Computer and Information Science</cite>, vol. 3158,
+    with Dr. Mohammad Bawaneh and Dr. Vilmos Simon.
+  </p>
+</section>
+
+<section>
+  <h2>One shared model across stations</h2>
+  <p>
+    In a separate experiment, I compared models trained individually for each stream with models
+    trained on pooled streams. The shared LSTM learned an embedding for each station ID and
+    combined it with the numeric inputs at every timestep. This gave the model station-specific
+    context while sharing a single set of forecasting weights across streams. Forecast errors
+    supplied the anomaly scores.
+  </p>
+  <p>
+    With speed and occupancy together, the shared LSTM cut the false alarm rate from
+    5.91% to 3.47% and detected incidents about 1.17 minutes sooner on average. Incident
+    detection fell from 100.00% to 99.43%. These fold averages describe the evaluated dataset.
+  </p>
+  <div class="case-study__table">
+    <table>
+      <caption>Speed and occupancy as inputs</caption>
+      <thead>
+        <tr><th scope="col">Metric</th><th scope="col">Per-stream LSTM</th><th scope="col">Shared LSTM</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Detection rate</th><td>100.00%</td><td>99.43%</td></tr>
+        <tr><th scope="row">False alarm rate</th><td>5.91%</td><td>3.47%</td></tr>
+        <tr><th scope="row">Mean time to detection</th><td>2.03 min</td><td>0.86 min</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</div>
+      </main>
+    </app-root>
+<link rel="modulepreload" href="chunk-TUJZAVRR.js"><link rel="modulepreload" href="chunk-NWJ5J3BN.js"><script src="polyfills-FFHMD2TL.js" type="module"></script><script src="main-KJMRRFG4.js" type="module"></script></body>
+
+</html>
